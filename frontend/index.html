@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobify - Find Your Next Job</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">Job<span>ify</span></a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#jobs">Find Jobs</a>
+        <a href="#post-job" class="btn btn-primary btn-sm">Post a Job</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Search Bar -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="hero-tag">Simple Job Board</p>
+        <h1>Find Your Next Career Opportunity with <span>Jobify</span></h1>
+        <p class="hero-subtitle">
+          Browse open roles from growing companies or post a job listing in seconds.
+        </p>
+
+        <form class="search-bar" id="searchForm">
+          <input
+            type="text"
+            id="searchKeyword"
+            placeholder="Job title or company..."
+            aria-label="Search by job title or company"
+          />
+          <input
+            type="text"
+            id="searchLocation"
+            placeholder="Location (e.g. Remote, New York)"
+            aria-label="Search by location"
+          />
+          <select id="searchType" aria-label="Filter by job type">
+            <option value="">All Job Types</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Remote">Remote</option>
+            <option value="Internship">Internship</option>
+            <option value="Contract">Contract</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <p class="creator-credit">Created by <span>Saad Ahmed</span></p>
+      </div>
+    </section>
+
+    <!-- Available Jobs Section -->
+    <section class="section" id="jobs">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Available Jobs</h2>
+            <p class="section-subtitle" id="jobCount">Showing 0 jobs</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">
+            Clear Filters
+          </button>
+        </div>
+
+        <div class="alert hidden" id="jobsMessage" role="status"></div>
+
+        <div class="jobs-grid" id="jobsContainer">
+          <!-- Job cards are inserted here by js/script.js -->
+        </div>
+
+        <p class="empty-message hidden" id="noJobsMessage">
+          No jobs match your search. Try different keywords or clear filters.
+        </p>
+      </div>
+    </section>
+
+    <!-- Post a Job Form Section -->
+    <section class="section section-alt" id="post-job">
+      <div class="container">
+        <div class="form-wrapper">
+          <h2 id="formHeading">Post a Job</h2>
+          <p class="section-subtitle" id="formSubtitle">
+            Fill in the details below to add a new job opening to the board.
+          </p>
+
+          <div class="alert hidden" id="formMessage" role="status"></div>
+
+          <form id="postJobForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="jobTitle">Job Title *</label>
+                <input
+                  type="text"
+                  id="jobTitle"
+                  name="title"
+                  placeholder="e.g. Frontend Developer"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="companyName">Company Name *</label>
+                <input
+                  type="text"
+                  id="companyName"
+                  name="company"
+                  placeholder="e.g. TechNova Solutions"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="jobLocation">Location *</label>
+                <input
+                  type="text"
+                  id="jobLocation"
+                  name="location"
+                  placeholder="e.g. Remote or New York, NY"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="jobSalary">Salary *</label>
+                <input
+                  type="text"
+                  id="jobSalary"
+                  name="salary"
+                  placeholder="e.g. $65,000 - $85,000 / year"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="jobType">Job Type *</label>
+                <select id="jobType" name="jobType" required>
+                  <option value="">Select job type</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Remote">Remote</option>
+                  <option value="Internship">Internship</option>
+                  <option value="Contract">Contract</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="applicationEmail">Application Email *</label>
+                <input
+                  type="email"
+                  id="applicationEmail"
+                  name="applicationEmail"
+                  placeholder="e.g. careers@company.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="jobDescription">Job Description *</label>
+              <textarea
+                id="jobDescription"
+                name="description"
+                rows="5"
+                placeholder="Describe the role, responsibilities, and requirements..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                Publish Job
+              </button>
+              <button type="button" class="btn btn-secondary hidden" id="cancelEditBtn">
+                Cancel Edit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Job Details Modal -->
+  <div class="modal-overlay hidden" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close job details">
+        &times;
+      </button>
+
+      <span class="badge" id="modalJobType">Full-time</span>
+      <h2 id="modalTitle">Job Title</h2>
+      <p class="modal-company" id="modalCompany">Company Name</p>
+
+      <div class="modal-meta">
+        <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+        <p><strong>Salary:</strong> <span id="modalSalary"></span></p>
+        <p><strong>Application Email:</strong> <span id="modalEmail"></span></p>
+        <p><strong>Posted:</strong> <span id="modalDate"></span></p>
+      </div>
+
+      <div class="modal-description">
+        <h3>Job Description</h3>
+        <p id="modalDescription"></p>
+      </div>
+
+      <div class="modal-actions">
+        <a href="#" class="btn btn-primary" id="modalApplyBtn">Apply via Email</a>
+        <button type="button" class="btn btn-outline" id="modalCloseFooterBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Jobify. All rights reserved.</p>
+      <p>Built with HTML, CSS, Vanilla JavaScript, Express &amp; MongoDB</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
